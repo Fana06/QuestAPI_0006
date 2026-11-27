@@ -10,3 +10,8 @@ data class DataSiswa(
     val telpon : String
 )
 
+data class UiStateSiswa(
+    val detailSiswa: DetailSiswa = DetailSiswa(),
+    val isEntryValid: Boolean = false
+)
+
