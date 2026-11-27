@@ -9,3 +9,4 @@ data class DataSiswa(
     val alamat : String,
     val telpon : String
 )
+
