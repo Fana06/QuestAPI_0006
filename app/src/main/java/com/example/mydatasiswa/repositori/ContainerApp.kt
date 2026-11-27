@@ -5,7 +5,9 @@ import com.example.mydatasiswa.apiservice.ServiceApiSiswa
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.OkHttpClient
 import retrofit2.Retrofit
+import java.util.concurrent.TimeUnit
 
 interface ContainerApp {
     val repositoryDataSiswa: RepositoryDataSiswa
@@ -13,10 +15,17 @@ interface ContainerApp {
 
 class DefaultContainerApp : ContainerApp {
 
-    private val baseurl = "http://10.0.2.2/umyTI/"
+    private val baseurl = "http://192.168.1.6/umyTI/"
+
+    private val okHttpClient = OkHttpClient.Builder()
+        .connectTimeout(15, TimeUnit.SECONDS)
+        .readTimeout(15, TimeUnit.SECONDS)
+        .writeTimeout(15, TimeUnit.SECONDS)
+        .build()
 
     private val retrofit: Retrofit = Retrofit.Builder()
         .baseUrl(baseurl)
+        .client(okHttpClient)
         .addConverterFactory(
             Json {
                 ignoreUnknownKeys = true
