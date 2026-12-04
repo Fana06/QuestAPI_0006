@@ -28,19 +28,14 @@ import com.example.mydatasiswa.viewmodel.StatusUiSiswa
 @Composable
 fun HomeScreen(
     navigateToItemEntry: () -> Unit,
+    navigateToItemUpdate: (Int) -> Unit,
     modifier: Modifier = Modifier,
-    onDetailClick: (Int) -> Unit = {},
-    viewModel: HomeViewModel = viewModel(
-        factory = PenyediaViewModel.Factory
-    )
+    viewModel: HomeViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
-    val scrollBehavior =
-        TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
 
     Scaffold(
-        modifier = modifier.nestedScroll(
-            scrollBehavior.nestedScrollConnection
-        ),
+        modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             SiswaTopAppBar(
                 title = stringResource(DestinasiHome.titleRes),
@@ -51,7 +46,8 @@ fun HomeScreen(
         floatingActionButton = {
             FloatingActionButton(
                 onClick = navigateToItemEntry,
-                shape = MaterialTheme.shapes.medium
+                shape = MaterialTheme.shapes.medium,
+                modifier = Modifier.padding(dimensionResource(id = R.dimen.padding_large))
             ) {
                 Icon(
                     imageVector = Icons.Default.Add,
@@ -62,8 +58,8 @@ fun HomeScreen(
     ) { innerPadding ->
         HomeBody(
             statusUiSiswa = viewModel.listSiswa,
+            onSiswaClick = navigateToItemUpdate,
             retryAction = viewModel::loadSiswa,
-            onDetailClick = onDetailClick,
             modifier = Modifier
                 .padding(innerPadding)
                 .fillMaxSize()
@@ -74,12 +70,12 @@ fun HomeScreen(
 @Composable
 fun HomeBody(
     statusUiSiswa: StatusUiSiswa,
+    onSiswaClick: (Int) -> Unit,
     retryAction: () -> Unit,
-    onDetailClick: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Box(
-        contentAlignment = Alignment.Center,
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
     ) {
         when (statusUiSiswa) {
@@ -87,16 +83,21 @@ fun HomeBody(
 
             is StatusUiSiswa.Success -> {
                 if (statusUiSiswa.siswa.isEmpty()) {
-                    Text(
-                        text = stringResource(R.string.deskripsi_no_item),
-                        textAlign = TextAlign.Center,
-                        style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier.padding(16.dp)
-                    )
+                    Box(
+                        modifier = Modifier.fillMaxSize(),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = stringResource(R.string.deskripsi_no_item),
+                            textAlign = TextAlign.Center,
+                            style = MaterialTheme.typography.titleMedium,
+                            modifier = Modifier.padding(16.dp)
+                        )
+                    }
                 } else {
                     DaftarSiswa(
                         itemSiswa = statusUiSiswa.siswa,
-                        onDetailClick = onDetailClick,
+                        onSiswaClick = { onSiswaClick(it.id) },
                         modifier = Modifier.fillMaxSize()
                     )
                 }
@@ -111,9 +112,9 @@ fun HomeBody(
 }
 
 @Composable
-fun LoadingScreen() {
+fun LoadingScreen(modifier: Modifier = Modifier) {
     Box(
-        modifier = Modifier.fillMaxSize(),
+        modifier = modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
         CircularProgressIndicator()
@@ -134,7 +135,6 @@ fun ErrorScreen(
             text = stringResource(R.string.gagal),
             modifier = Modifier.padding(16.dp)
         )
-
         Button(onClick = retryAction) {
             Text(stringResource(R.string.retry))
         }
@@ -144,13 +144,10 @@ fun ErrorScreen(
 @Composable
 fun DaftarSiswa(
     itemSiswa: List<DataSiswa>,
-    onDetailClick: (Int) -> Unit,
+    onSiswaClick: (DataSiswa) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    LazyColumn(
-        modifier = modifier,
-        contentPadding = PaddingValues(dimensionResource(R.dimen.padding_small))
-    ) {
+    LazyColumn(modifier = modifier) {
         items(
             items = itemSiswa,
             key = { it.id }
@@ -160,7 +157,7 @@ fun DaftarSiswa(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(dimensionResource(R.dimen.padding_small))
-                    .clickable { onDetailClick(person.id) }
+                    .clickable { onSiswaClick(person) }
             )
         }
     }
@@ -173,17 +170,11 @@ fun ItemSiswa(
 ) {
     Card(
         modifier = modifier,
-        elevation = CardDefaults.cardElevation(
-            defaultElevation = 2.dp
-        )
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Column(
-            modifier = Modifier.padding(
-                dimensionResource(R.dimen.padding_large)
-            ),
-            verticalArrangement = Arrangement.spacedBy(
-                dimensionResource(R.dimen.padding_small)
-            )
+            modifier = Modifier.padding(dimensionResource(R.dimen.padding_large)),
+            verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_small))
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -194,20 +185,16 @@ fun ItemSiswa(
                     style = MaterialTheme.typography.titleLarge,
                     modifier = Modifier.weight(1f)
                 )
-
                 Icon(
                     imageVector = Icons.Default.Phone,
                     contentDescription = null
                 )
-
                 Spacer(Modifier.width(4.dp))
-
                 Text(
                     text = siswa.telpon,
                     style = MaterialTheme.typography.titleMedium
                 )
             }
-
             Text(
                 text = siswa.alamat,
                 style = MaterialTheme.typography.titleMedium
