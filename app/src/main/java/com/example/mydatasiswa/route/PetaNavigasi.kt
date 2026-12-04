@@ -39,8 +39,8 @@ fun HostNavigasi(
                 navigateToItemEntry = {
                     navController.navigate(DestinasiEntry.route)
                 },
-                onDetailClick = { id ->
-                    navController.navigate("${DestinasiDetail.route}/$id")
+                navigateToItemUpdate = {
+                    navController.navigate("${DestinasiDetail.route}/$it")
                 }
             )
         }
@@ -48,7 +48,7 @@ fun HostNavigasi(
         composable(DestinasiEntry.route) {
             EntrySiswaScreen(
                 navigateBack = {
-                    navController.popBackStack()
+                    navController.navigate(DestinasiHome.route)
                 }
             )
         }
@@ -62,11 +62,11 @@ fun HostNavigasi(
             )
         ) {
             DetailSiswaScreen(
-                navigateToEditItem = { id ->
-                    navController.navigate("${DestinasiEdit.route}/$id")
+                navigateToEditItem = {
+                    navController.navigate("${DestinasiEdit.route}/$it")
                 },
                 navigateBack = {
-                    navController.popBackStack()
+                    navController.navigate(DestinasiHome.route)
                 }
             )
         }
@@ -81,7 +81,7 @@ fun HostNavigasi(
         ) {
             EditSiswaScreen(
                 navigateBack = {
-                    navController.popBackStack()
+                    navController.navigate(DestinasiHome.route)
                 },
                 onNavigateUp = {
                     navController.navigateUp()
