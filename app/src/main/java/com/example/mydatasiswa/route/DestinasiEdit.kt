@@ -3,8 +3,8 @@ package com.example.mydatasiswa.route
 import com.example.mydatasiswa.R
 
 object DestinasiEdit : DestinasiNavigasi {
-    override val route = "item_edit"
+    override val route = "edit_siswa"
     override val titleRes = R.string.edit_siswa
-    const val itemIdArg = "id"
+    const val itemIdArg = "idSiswa"
     val routeWithArgs = "$route/{$itemIdArg}"
 }
