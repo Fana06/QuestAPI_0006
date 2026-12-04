@@ -6,10 +6,10 @@ import retrofit2.Response
 
 interface RepositoryDataSiswa {
     suspend fun getDataSiswa(): List<DataSiswa>
-    suspend fun getSiswaById(id: Int): DataSiswa
     suspend fun postDataSiswa(dataSiswa: DataSiswa): Response<Void>
-    suspend fun updateDataSiswa(id: Int, dataSiswa: DataSiswa): Response<Void>
-    suspend fun deleteDataSiswa(id: Int): Response<Void>
+    suspend fun getSatuSiswa(id: Int): DataSiswa
+    suspend fun editSatuSiswa(id: Int, dataSiswa: DataSiswa): Response<Void>
+    suspend fun hapusSatuSiswa(id: Int): Response<Void>
 }
 
 class JaringanRepositoryDataSiswa(
@@ -19,15 +19,15 @@ class JaringanRepositoryDataSiswa(
     override suspend fun getDataSiswa(): List<DataSiswa> =
         serviceApiSiswa.getSiswa()
 
-    override suspend fun getSiswaById(id: Int): DataSiswa =
-        serviceApiSiswa.getSiswaById(id)
-
     override suspend fun postDataSiswa(dataSiswa: DataSiswa): Response<Void> =
         serviceApiSiswa.postSiswa(dataSiswa)
 
-    override suspend fun updateDataSiswa(id: Int, dataSiswa: DataSiswa): Response<Void> =
-        serviceApiSiswa.updateSiswa(id, dataSiswa)
+    override suspend fun getSatuSiswa(id: Int): DataSiswa =
+        serviceApiSiswa.getSatuSiswa(id)
 
-    override suspend fun deleteDataSiswa(id: Int): Response<Void> =
-        serviceApiSiswa.deleteSiswa(id)
+    override suspend fun editSatuSiswa(id: Int, dataSiswa: DataSiswa): Response<Void> =
+        serviceApiSiswa.editSatuSiswa(id, dataSiswa)
+
+    override suspend fun hapusSatuSiswa(id: Int): Response<Void> =
+        serviceApiSiswa.hapusSatuSiswa(id)
 }
