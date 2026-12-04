@@ -15,7 +15,7 @@ interface ContainerApp {
 
 class DefaultContainerApp : ContainerApp {
 
-    private val baseurl = "http://192.168.1.6/umyTI/"
+    private val baseurl = "http://10.49.125.127/umyTI/"
 
     private val okHttpClient = OkHttpClient.Builder()
         .connectTimeout(15, TimeUnit.SECONDS)
