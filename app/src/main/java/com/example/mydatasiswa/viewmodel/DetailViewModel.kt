@@ -13,10 +13,10 @@ import kotlinx.coroutines.launch
 import retrofit2.HttpException
 import java.io.IOException
 
-sealed interface DetailUiState {
-    data class Success(val siswa: DataSiswa) : DetailUiState
-    object Error : DetailUiState
-    object Loading : DetailUiState
+sealed interface StatusUIDetail {
+    data class Success(val satusiswa: DataSiswa) : StatusUIDetail
+    object Error : StatusUIDetail
+    object Loading : StatusUIDetail
 }
 
 class DetailViewModel(
@@ -24,35 +24,36 @@ class DetailViewModel(
     private val repositoryDataSiswa: RepositoryDataSiswa
 ) : ViewModel() {
 
-    private val siswaId: Int = checkNotNull(savedStateHandle[DestinasiDetail.itemIdArg])
+    private val idSiswa: Int = checkNotNull(savedStateHandle[DestinasiDetail.itemIdArg])
 
-    var detailUiState: DetailUiState by mutableStateOf(DetailUiState.Loading)
+    var statusUIDetail: StatusUIDetail by mutableStateOf(StatusUIDetail.Loading)
         private set
 
     init {
-        getSiswaById()
+        getSatuSiswa()
     }
 
-    fun getSiswaById() {
+    fun getSatuSiswa() {
         viewModelScope.launch {
-            detailUiState = DetailUiState.Loading
-            detailUiState = try {
-                DetailUiState.Success(repositoryDataSiswa.getSiswaById(siswaId))
+            statusUIDetail = StatusUIDetail.Loading
+            statusUIDetail = try {
+                StatusUIDetail.Success(satusiswa = repositoryDataSiswa.getSatuSiswa(idSiswa))
             } catch (e: IOException) {
-                DetailUiState.Error
+                StatusUIDetail.Error
             } catch (e: HttpException) {
-                DetailUiState.Error
+                StatusUIDetail.Error
             } catch (e: Exception) {
-                DetailUiState.Error
+                StatusUIDetail.Error
             }
         }
     }
 
-    suspend fun deleteSiswa(): Boolean {
+    suspend fun hapusSatuSiswa(): Boolean {
         return try {
-            val response = repositoryDataSiswa.deleteDataSiswa(siswaId)
-            response.isSuccessful
+            val resp = repositoryDataSiswa.hapusSatuSiswa(idSiswa)
+            resp.isSuccessful
         } catch (e: Exception) {
+            println("Exception Hapus Data : ${e.message}")
             false
         }
     }
